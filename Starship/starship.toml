@@ -1,0 +1,35 @@
+add_newline = true
+
+format = """
+[█](fg:#7aa2f7)\
+[ ESTELLEZ ](bg:#7aa2f7 fg:#0f111a bold)\
+[](fg:#7aa2f7 bg:#1a1b26)\
+$directory\
+[](fg:#1a1b26 bg:#24283b)\
+$git_branch$git_status\
+[](fg:#24283b)\
+$cmd_duration
+[❯](bold cyan) """
+
+[directory]
+style = "bg:#1a1b26 fg:#7dcfff"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = " "
+style = "bg:#24283b fg:#bb9af7"
+format = "[ $symbol$branch ]($style)"
+
+[git_status]
+style = "bg:#24283b fg:#f7768e"
+format = "[$all_status$ahead_behind ]($style)"
+
+[cmd_duration]
+min_time = 500
+format = "took [$duration](bold yellow)"
+
+[character]
+success_symbol = "[❯](bold cyan)"
+error_symbol = "[❯](bold red)"
